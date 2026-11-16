@@ -5,7 +5,7 @@ Mi flujo de desarrollo con Claude Code: los plugins y skills que uso, las reglas
 ## Qué hace Prompt Master
 
 - **✨ Prompt Master**: reescribe tu borrador en un prompt más claro y lo deja en el cuadro para que lo revises antes de enviar. También como `/prompt-master`.
-- **Selectores de skills**: eliges una skill y su subcomando (graphify, archify, diagram-design, design-taste-frontend, humanizer, agent-skills) y lo antepone a tu borrador.
+- **Selectores de skills**: eliges una skill y su subcomando (graphify, archify, diagram-design, design-taste-frontend, humanizer, qa-web, agent-skills) y lo antepone a tu borrador.
 - **Indicador**: al inicio de la barra muestra modo · modelo · esfuerzo, por ejemplo `⚡ Auto · Sonnet · medio`. Se actualiza al enviar un mensaje o cuando Claude termina de usar una herramienta, no en vivo.
 
 Los selectores de skills que no tengas instaladas no hacen nada útil; instálalas (abajo) o ignóralas.
@@ -53,6 +53,18 @@ Van en `~/.claude/skills/<nombre>/`. Cada repositorio explica cómo instalarla e
 | **humanizer** | quita el tono "escrito por IA" de un texto | [blader/humanizer](https://github.com/blader/humanizer) |
 
 Un atajo: pégale a Claude la URL del repositorio y pídele que lo revise y lo instale.
+
+### qa-web (incluida en este repo)
+
+QA de cualquier página o dashboard: cifras contra su fuente, la página en el navegador integrado de la app (pestañas, filtros, controles que saltan, huecos entre tarjetas, consola, anchos), marca, datos sensibles y código que sobra. Entrega un informe por gravedad y no corrige nada sin que se lo pidas.
+
+Cópiala a tu carpeta de skills:
+
+```bash
+cp -r extras/qa-web ~/.claude/skills/
+```
+
+Úsala con `/qa-web <ruta o URL>` o desde su selector en la barra. Para un sitio que revisas seguido, crea un perfil copiando `perfiles/ejemplo/` (rutas, fuentes de datos, marca). Corre en Opus con esfuerzo alto (`model` y `effort` en su `SKILL.md`), así que gasta más límite de uso; cámbialos si prefieres.
 
 ## 4. Reglas para Claude
 

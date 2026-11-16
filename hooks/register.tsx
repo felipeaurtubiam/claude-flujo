@@ -70,6 +70,11 @@ const SKILLS: { skill: string; options: [string, string][] }[] = [
     ],
   },
   {
+    // qa-web: QA of any page (extras/qa-web); the draft names the page, a path or a URL.
+    skill: 'qa-web',
+    options: [['qa-web', 'revisar página']],
+  },
+  {
     // agent-skills plugin: its lifecycle commands, in run order; namespaced since /review and /plan clash with built-ins.
     skill: 'agent-skills',
     options: ['spec', 'plan', 'build', 'test', 'review', 'code-simplify', 'ship', 'constraints', 'webperf'].map(
