@@ -17,16 +17,16 @@ El repositorio es privado: necesitas acceso en GitHub y tener git conectado a Gi
 En una sesión de Claude Code en la terminal:
 
 ```
-/plugin install prompt-master --marketplace <usuario>/claude-flujo
+/plugin install prompt-master --marketplace felipeaurtubiam/claude-flujo
 ```
 
 Responde `y` para agregar el marketplace y elige el alcance de usuario. Desde una shell:
 
 ```bash
-claude plugin install prompt-master --marketplace <usuario>/claude-flujo
+claude plugin install prompt-master --marketplace felipeaurtubiam/claude-flujo
 ```
 
-En la app de escritorio, donde `/plugin` no funciona: haz clic en + junto al cuadro de mensaje, luego Plugins, Add marketplace con `<usuario>/claude-flujo`, y luego Add plugin.
+En la app de escritorio, donde `/plugin` no funciona: haz clic en + junto al cuadro de mensaje, luego Plugins, Add marketplace con `felipeaurtubiam/claude-flujo`, y luego Add plugin.
 
 ## 2. Plugins que uso
 
@@ -42,15 +42,17 @@ En la app de escritorio, donde `/plugin` no funciona: haz clic en + junto al cua
 
 ## 3. Skills sueltas
 
-Van en `~/.claude/skills/<nombre>/`:
+Van en `~/.claude/skills/<nombre>/`. Cada repositorio explica cómo instalarla en su README:
 
-- **graphify**: arma un grafo de conocimiento del código (`pip install graphifyy`).
-- **archify**: diagramas técnicos y páginas explicativas.
-- **diagram-design**: diagramas de proceso y negocio.
-- **design-taste-frontend**: diseño de páginas web.
-- **humanizer**: quita el tono "escrito por IA" de un texto.
+| Skill | Para qué | Repositorio |
+|---|---|---|
+| **graphify** | grafo de conocimiento del código (`pip install graphifyy`) | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) |
+| **archify** | diagramas técnicos y páginas explicativas | [tt-a1i/archify](https://github.com/tt-a1i/archify) |
+| **diagram-design** | diagramas de proceso y negocio | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) |
+| **design-taste-frontend** | diseño de páginas web | [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) |
+| **humanizer** | quita el tono "escrito por IA" de un texto | [blader/humanizer](https://github.com/blader/humanizer) |
 
-Pregúntame de dónde saqué cada una.
+Un atajo: pégale a Claude la URL del repositorio y pídele que lo revise y lo instale.
 
 ## 4. Reglas para Claude
 
