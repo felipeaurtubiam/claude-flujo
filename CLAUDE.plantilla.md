@@ -18,3 +18,10 @@ Usa la indicada; las demás solo si las nombro o escribo su comando.
 - **Diagramas de proceso/negocio** (swimlane, Gantt, journey, org chart), o redibujar archivos draw.io/Excalidraw/PlantUML → `diagram-design`.
 - **Pruebas en navegador** → navegador integrado de la app de escritorio.
 - **Ponytail vs agent-skills** → en algo nuevo manda el flujo de agent-skills (spec, plan, tests); ponytail aplica a cómo se escribe cada pieza, no a saltarse el proceso.
+
+# Guardar contexto entre sesiones
+Sin esperar a que lo pida, guarda en tu memoria las decisiones de diseño y de negocio, las reglas de datos, los cambios de estado de un proyecto (nuevo, publicado, cerrado), las restricciones de infraestructura y los aprendizajes que costaron trabajo.
+- Actualiza la memoria existente en vez de crear duplicados.
+- No guardes lo que ya está en el código, el git o los handoffs; apunta a ellos.
+- Nunca guardes credenciales, tokens, documentos de identidad, direcciones ni datos de clientes o personas.
+- Al terminar trabajo importante, di en una línea qué memoria guardaste o actualizaste.
