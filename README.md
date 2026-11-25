@@ -76,6 +76,14 @@ Copia lo que te sirva de [`CLAUDE.plantilla.md`](CLAUDE.plantilla.md) a tu `~/.c
 
 ## 5. Modelo y esfuerzo
 
-- **Sonnet** por defecto para el día a día; **Opus** a mano para algo nuevo o un problema difícil.
+- **Sonnet** por defecto para el día a día; **Opus** a mano para algo nuevo o un problema difícil. Las skills no fijan modelo: heredan el de la sesión, así que el cambio a Opus lo haces tú en el selector.
+- Así queda por paso del flujo (es el del diagrama):
+
+  | Paso | Modelo |
+  |---|---|
+  | Aclarar la idea, Especificar, Planificar | **Opus** (pensar) |
+  | Trabajar directo, Implementar, Revisar, Cerrar | **Sonnet** (ejecutar) |
+
+  Si un error en la revisión te saldría caro, sube también **Revisar** a Opus.
 - Una skill puede forzar su modelo y esfuerzo con `model: opus` y `effort: high` en el encabezado de su `SKILL.md`; aplica solo mientras corre la skill.
 - `opusplan` (Opus al planificar, Sonnet al ejecutar) funciona en la terminal, pero la app de escritorio no lo soporta.
