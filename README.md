@@ -2,11 +2,13 @@
 
 Mi flujo de desarrollo con Claude Code: los plugins y skills que uso, las reglas que le doy a Claude para elegir entre ellos, y **Prompt Master**, una barra sobre el cuadro de mensaje.
 
+**Diagrama del flujo:** [`docs/flujo.html`](docs/flujo.html) (descárgalo y ábrelo en el navegador; en GitHub se ve como código). Muestra qué hace Claude con un pedido nuevo, paso a paso y con el modelo de cada uno.
+
 ## Qué hace Prompt Master
 
 - **✨ Prompt Master**: reescribe tu borrador en un prompt más claro y lo deja en el cuadro para que lo revises antes de enviar. También como `/prompt-master`.
 - **Selectores de skills**: eliges una skill y su subcomando (graphify, archify, diagram-design, design-taste-frontend, humanizer, qa-web, agent-skills) y lo antepone a tu borrador.
-- **Indicador**: al inicio de la barra muestra modo · modelo · esfuerzo, por ejemplo `⚡ Auto · Sonnet · medio`. Se actualiza al enviar un mensaje o cuando Claude termina de usar una herramienta, no en vivo.
+- **Indicador**: arriba a la derecha de la barra muestra modo · modelo · esfuerzo, por ejemplo `⚡ Auto · Sonnet · medio`. Se actualiza al enviar un mensaje o cuando Claude termina de usar una herramienta, no en vivo.
 
 Los selectores de skills que no tengas instaladas no hacen nada útil; instálalas (abajo) o ignóralas.
 
