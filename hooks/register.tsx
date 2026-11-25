@@ -77,7 +77,7 @@ const SKILLS: { skill: string; options: [string, string][] }[] = [
   {
     // agent-skills plugin: its lifecycle commands, in run order; namespaced since /review and /plan clash with built-ins.
     skill: 'agent-skills',
-    options: ['spec', 'plan', 'build', 'test', 'review', 'code-simplify', 'ship', 'constraints', 'webperf'].map(
+    options: ['spec', 'plan', 'build', 'test', 'review', 'code-simplify', 'ship', 'constraints', 'webperf', 'a11y'].map(
       (c, i): [string, string] => [`agent-skills:${c}`, `${i + 1}. ${c}`],
     ),
   },
@@ -105,13 +105,17 @@ async function run($: EngineInterface, draft?: string) {
   }
 }
 
+// Drops a previous pick's `/<skill> [subcommand]` (or any leading `/command`) so switching options does not stack them.
+// A leading absolute path like `/home/x/a.html` has a second `/`, so it is kept as part of the draft.
+export function stripPick(draft: string) {
+  const picks = SKILLS.flatMap(s => s.options.map(([v]) => v)).sort((a, b) => b.length - a.length)
+  const prev = picks.find(v => draft === `/${v}` || draft.startsWith(`/${v} `))
+  return (prev ? draft.slice(prev.length + 1) : draft.replace(/^\/[^\s/]+(?=\s|$)/, '')).trim()
+}
+
 // Puts `/<skill> [subcommand] <draft>` in the box so the draft becomes the skill's request; Enter runs it.
 async function useSkill($: EngineInterface, skill: string) {
-  // Drop a previous pick's `/<skill> [subcommand]` so switching options does not stack them.
-  const picks = SKILLS.flatMap(s => s.options.map(([v]) => v)).sort((a, b) => b.length - a.length)
-  let draft = (await $.prompt.read()).text.trim()
-  const prev = picks.find(v => draft === `/${v}` || draft.startsWith(`/${v} `))
-  draft = (prev ? draft.slice(prev.length + 1) : draft.replace(/^\/\S+/, '')).trim()
+  const draft = stripPick((await $.prompt.read()).text.trim())
   const filled = await $.prompt.fill({ text: `/${skill} ${draft}`.trimEnd() + ' ', mode: 'replace' })
   if (!filled.isFilled) $.ui.toast(`Could not write the prompt box (${filled.refusal ?? 'refused'}).`)
 }
@@ -143,24 +147,31 @@ export const register: Register = on => {
     const s = await read($, status)
 
     return (
-      <Box flexDirection="row" flexWrap="wrap" columnGap={1} rowGap={1}>
-        <Text key="mode" bold>{chip(s.mode, s.model, s.effort)}</Text>
-        <Button
-          key="pm"
-          variant="primary"
-          label={busy ? '✨ Rewriting…' : '✨ Prompt Master'}
-          onPress={async () => {
-            if (!busy) $.ui.toast(await run($))
-          }}
-        />
-        {SKILLS.map(({ skill, options }) => (
-          <Select
-            key={`skill-${skill}`}
-            label={`/${skill}`}
-            options={options.map(([value, label]) => ({ value, label }))}
-            onSelect={cmd => useSkill($, cmd)}
+      <Box flexDirection="column" rowGap={1}>
+        <Box key="top" flexDirection="row" alignItems="center" justifyContent="space-between">
+          <Button
+            key="pm"
+            variant="primary"
+            label={busy ? '✨ Rewriting…' : '✨ Prompt Master'}
+            onPress={async () => {
+              if (!busy) $.ui.toast(await run($))
+            }}
           />
+          <Text key="mode" dimColor>{chip(s.mode, s.model, s.effort)}</Text>
+        </Box>
+        <Box key="skills" flexDirection="row" flexWrap="wrap" alignItems="center" columnGap={2} rowGap={1}>
+        {SKILLS.map(({ skill, options }) => (
+          // Own label + no-grow box: VS Code draws a Select's `label` above it and stretches it to fill the row.
+          <Box key={`skill-${skill}`} flexDirection="row" alignItems="center" columnGap={1} flexGrow={0} flexShrink={0}>
+            <Text dimColor>{`/${skill}`}</Text>
+            <Select
+              key={`pick-${skill}`}
+              options={options.map(([value, label]) => ({ value, label }))}
+              onSelect={cmd => useSkill($, cmd)}
+            />
+          </Box>
         ))}
+        </Box>
       </Box>
     )
   })
