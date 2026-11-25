@@ -2,7 +2,9 @@
 
 Mi flujo de desarrollo con Claude Code: los plugins y skills que uso, las reglas que le doy a Claude para elegir entre ellos, y **Prompt Master**, una barra sobre el cuadro de mensaje.
 
-**Diagrama del flujo:** [`docs/flujo.html`](docs/flujo.html) (descárgalo y ábrelo en el navegador; en GitHub se ve como código). Muestra qué hace Claude con un pedido nuevo, paso a paso y con el modelo de cada uno.
+**Diagrama del flujo:** qué hace Claude con un pedido nuevo, paso a paso y con el modelo de cada uno. La versión interactiva está en [`docs/flujo.html`](docs/flujo.html) (descárgala y ábrela en el navegador).
+
+![Flujo de trabajo con Claude Code](docs/flujo.png)
 
 ## Qué hace Prompt Master
 
