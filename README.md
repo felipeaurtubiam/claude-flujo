@@ -16,7 +16,7 @@ Los selectores de skills que no tengas instaladas no hacen nada útil; instálal
 
 ## 1. Instalar Prompt Master
 
-El repositorio es privado: necesitas acceso en GitHub y tener git conectado a GitHub en tu PC (una llave SSH, o `gh auth login` y luego `gh auth setup-git`). La instalación no pide credenciales.
+El repositorio es público: no necesitas invitación ni credenciales, solo tener git instalado.
 
 En una sesión de Claude Code en la terminal:
 
