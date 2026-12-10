@@ -39,9 +39,12 @@ En la app de escritorio, donde `/plugin` no funciona: haz clic en + junto al cua
 /plugin install agent-skills@addy-agent-skills
 /plugin marketplace add https://github.com/DietrichGebert/ponytail.git
 /plugin install ponytail@ponytail
+/plugin marketplace add anthropics/knowledge-work-plugins
+/plugin install data@knowledge-work-plugins
 ```
 
 - **agent-skills**: flujo spec → plan → implementación con tests → revisión, y agentes revisores (código, seguridad, tests, rendimiento web).
+- **data**: dashboards HTML (`data:build-dashboard`) y gráficos en Python (`data:create-viz`).
 - **ponytail**: Claude escribe el cambio más chico que resuelve el problema completo.
 
 ## 3. Skills sueltas
@@ -76,7 +79,7 @@ Copia lo que te sirva de [`CLAUDE.plantilla.md`](CLAUDE.plantilla.md) a tu `~/.c
 
 ## 5. Modelo y esfuerzo
 
-- **Sonnet** por defecto para el día a día; **Opus** a mano para algo nuevo o un problema difícil. Las skills no fijan modelo: heredan el de la sesión, así que el cambio a Opus lo haces tú en el selector.
+- **Sonnet** por defecto para el día a día; **Opus** a mano para algo nuevo o un problema difícil. Las skills del flujo no fijan modelo: heredan el de la sesión, así que el cambio a Opus lo haces tú en el selector. La excepción es `qa-web`, que fija el suyo.
 - Así queda por paso del flujo (es el del diagrama):
 
   | Paso | Modelo |
@@ -86,4 +89,4 @@ Copia lo que te sirva de [`CLAUDE.plantilla.md`](CLAUDE.plantilla.md) a tu `~/.c
 
   Si un error en la revisión te saldría caro, sube también **Revisar** a Opus.
 - Una skill puede forzar su modelo y esfuerzo con `model: opus` y `effort: high` en el encabezado de su `SKILL.md`; aplica solo mientras corre la skill.
-- `opusplan` (Opus al planificar, Sonnet al ejecutar) funciona en la terminal, pero la app de escritorio no lo soporta.
+- **¿Y `opusplan`?** Claude Code trae esta opción (`/model opusplan`): usa Opus en modo plan y Sonnet al ejecutar. Yo no la uso porque trabajo en la app de escritorio, que no la soportaba cuando la probé (noviembre de 2026); por eso cambio el modelo a mano. Si trabajas en la terminal, te ahorra ese paso, siempre que uses el modo plan.

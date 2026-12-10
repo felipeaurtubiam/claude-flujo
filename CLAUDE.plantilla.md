@@ -13,7 +13,8 @@ Usa la indicada; las demás solo si las nombro o escribo su comando.
 - **Simplificar** → por defecto basta ponytail (código mínimo). Refactor explícito de código que ya funciona: `agent-skills:code-simplification`. `simplify` solo a pedido.
 - **Frontend / web** → `design-taste-frontend` para el diseño y la estética; suma `agent-skills:frontend-ui-engineering` solo si hay componentes, estado o accesibilidad que resolver.
 - **Rendimiento** → `agent-skills:performance-optimization`. Auditoría web completa: agente `agent-skills:web-performance-auditor`.
-- **Gráficos** → `dataviz` siempre para diseñar el gráfico. Dashboard HTML autónomo: `data:build-dashboard`. Gráfico en Python (matplotlib/plotly): `data:create-viz`.
+- **Gráficos** → `dataviz` siempre para diseñar el gráfico. Dashboard HTML autónomo: `data:build-dashboard`. Gráfico en Python (matplotlib/plotly): `data:create-viz`. No uses `data:data-visualization`.
+- `artifact-diagramming` solo para un diagrama dentro de un Artifact. Los gráficos de datos siguen con `dataviz`, no con `diagram-design`.
 - **Diagramas técnicos** (respaldados por el código de un repo) y páginas explicativas → `archify`.
 - **Diagramas de proceso/negocio** (swimlane, Gantt, journey, org chart), o redibujar archivos draw.io/Excalidraw/PlantUML → `diagram-design`.
 - **Pruebas en navegador** → navegador integrado de la app de escritorio.
